@@ -1,0 +1,38 @@
+name: Build LootOPStructures
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download source
+        uses: actions/checkout@v4
+
+      - name: Install Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+
+      - name: Extract source
+        run: unzip -o LootOPStructures_Source_FIXED.zip
+
+      - name: Compile mod
+        run: |
+          cd loot_op_mod
+          gradle build
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: LootOPStructures-JAR
+          path: loot_op_mod/build/libs/*.jar
